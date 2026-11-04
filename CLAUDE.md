@@ -12,7 +12,7 @@ statischer Export, veröffentlicht über GitHub Pages. Details zu Aufbau, Seiten
 ## Veröffentlichung
 
 - Jeder Push auf `main` geht **automatisch live** (`.github/workflows/deploy.yml`) auf
-  https://spaglafaz.github.io/Forst-Lungern2/ – deshalb nur pushen, wenn der Nutzer es bestätigt hat.
+  https://www.forst-lungern.ch (GitHub Pages, eigene Domain) – deshalb nur pushen, wenn der Nutzer es bestätigt hat.
 - Der Nutzer ist Einsteiger: Schritte in einfachen Worten erklären, vor Löschen/Pushen nachfragen.
 
 ## Inhalte und Stil

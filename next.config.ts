@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next';
 
-// Für GitHub Pages wird NEXT_PUBLIC_BASE_PATH im Workflow auf "/<repo>" gesetzt.
+// Base-Path nur nötig, wenn die Seite in einem Unterordner liegt (z.B. <konto>.github.io/<repo>/). Mit eigener Domain leer.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 const nextConfig: NextConfig = {

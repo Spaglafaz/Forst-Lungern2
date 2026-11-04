@@ -15,8 +15,8 @@ npm run images   # WebP-Varianten der Fotos neu erzeugen (nach neuen Fotos in pu
 ## Veröffentlichung (GitHub Pages)
 
 Die Seite wird als statischer Export gebaut (`output: 'export'`). Jeder Push auf `main` baut und veröffentlicht sie über
-`.github/workflows/deploy.yml` automatisch. Der Workflow setzt `NEXT_PUBLIC_BASE_PATH=/<repo-name>`, weil Pages die Seite
-unter `https://<konto>.github.io/<repo-name>/` ausliefert. Bei einer eigenen Domain (z.B. forst-lungern.ch) die Variable leer lassen.
+`.github/workflows/deploy.yml` automatisch auf der eigenen Domain https://www.forst-lungern.ch (DNS bei unserem Hoster zeigt auf
+GitHub Pages). Deshalb ist `NEXT_PUBLIC_BASE_PATH` leer. Ohne eigene Domain müsste er auf `/<repo-name>` stehen.
 
 - Bilder: GitHub Pages kann keine Bilder optimieren. `lib/imageLoader.ts` wählt deshalb die vorab erzeugten WebP-Varianten
   (640/1280/1920 px) aus `public/assets/photos/<breite>/`.
