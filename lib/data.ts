@@ -74,7 +74,7 @@ export const SERVICES: Service[] = [
       'Bäche, Hänge und Lawinenzüge oberhalb von Lungern brauchen Verbauungen, die halten. Wir bauen und unterhalten sie mit eigenen Maschinen und mit Holz aus der Region.',
     bullets: ['Bachverbauungen', 'Hangverbauungen', 'Lawinenverbauungen', 'Unterhalt bestehender Verbauungen'],
     forWhom: ['Gemeinde', 'Kanton', 'Wuhrgenossenschaften'],
-    images: ['schreitbagger-verbau.jpg', 'wegbau-treppe-bagger.jpg', 'seilkran-bagger-rundholz.jpg'],
+    images: ['seilkran-bagger-rundholz.jpg', 'wegbau-treppe-bagger.jpg', 'schreitbagger-verbau.jpg'],
     heroPos: 'center 50%',
     anliegen: 'Verbauungen',
   },
