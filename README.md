@@ -48,6 +48,10 @@ GitHub Pages). Deshalb ist `NEXT_PUBLIC_BASE_PATH` leer. Ohne eigene Domain müs
   - `animatePage.ts`: baut pro Seite alle Scroll-Animationen über `data-*`-Attribute auf.
   - `TLink.tsx`: interner Link mit Seitenübergang.
 
+- `components/aktion/` – Christbaumverkauf (saisonal): Balken, Schneefall, Baum am Seilkran, Infobereich mit Terminen. Texte und Termine in
+  `lib/data.ts` → `CHRISTBAUM`; blendet sich nach dem letzten Termin im Browser selbst aus.
+  Nächstes Jahr: nur die Termine in `CHRISTBAUM` anpassen.
+
 ### Animations-Attribute
 
 | Attribut | Wirkung |

@@ -6,6 +6,7 @@ import { PolaroidStack } from '@/components/ds/PolaroidStack';
 import { PhotoCard } from '@/components/ds/PhotoCard';
 import { ZoomImage } from '@/components/ds/ZoomImage';
 import { IconBadge } from '@/components/ds/IconBadge';
+import { ChristbaumHero, ChristbaumSection } from '@/components/aktion/Christbaum';
 import { CONTACT, JOBS, PH, SERVICES } from '@/lib/data';
 import { asset } from '@/lib/base';
 
@@ -14,12 +15,13 @@ export default function HomePage() {
     <main>
       <PageHero
         home
+        layer={<ChristbaumHero />}
         image={PH + 'wald-sonnenstrahlen.jpg'}
         alt="Sonnenstrahlen im Lungerer Wald"
         pos="center 42%"
         eyebrow="Forst Lungern AG · Lungern OW"
         title="Für einen sicheren und gesunden Wald in Lungern"
-        text="Holzerei, Schutzwaldpflege, Verbauungen und Winterdienst – aus einer Hand, vom Forstwerkhof Nussberg in Lungern."
+        text="Holzerei, Schutzwaldpflege, Verbauungen und Winterdienst – aus einer Hand, vom Forstwerkhof in Lungern."
       >
         <Button size="lg" icon="phone" href="/#ansprechperson">
           Anrufen
@@ -28,6 +30,9 @@ export default function HomePage() {
           WhatsApp
         </Button>
       </PageHero>
+
+      {/* Christbaumverkauf (blendet sich nach dem letzten Termin selbst aus) */}
+      <ChristbaumSection />
 
       {/* Kurzvorstellung */}
       <section className="section">

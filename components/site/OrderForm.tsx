@@ -658,7 +658,7 @@ export function OrderForm() {
                   <input type="radio" name="mode" checked={mode === 'abholung'} onChange={() => setMode('abholung')} />
                   <Icon name="warehouse" size={26} className="choice__icon" />
                   <span className="choice__title">Selbstabholung</span>
-                  <span className="choice__text">Forstwerkhof Nussberg, Lungern – Termin nach telefonischer Vereinbarung.</span>
+                  <span className="choice__text">Forstwerkhof Lungern – Termin nach telefonischer Vereinbarung.</span>
                   <span className="choice__price">kostenlos</span>
                 </label>
                 <label className={'choice__opt' + (mode === 'lieferung' ? ' is-on' : '')}>
@@ -779,7 +779,7 @@ export function OrderForm() {
                           ? calc.ster > 0
                             ? `${fmtQty(calc.ster)} Ster à ${chf(calc.deliveryRate)}${calc.otherItems ? ' · übrige nach Absprache' : ''}`
                             : 'Kosten nach Absprache'
-                          : 'Forstwerkhof Nussberg'}
+                          : 'Forstwerkhof'}
                       </div>
                     </div>
                     <span className="summary__amount">{mode === 'lieferung' && calc.ster > 0 ? chf(calc.delivery) : '–'}</span>

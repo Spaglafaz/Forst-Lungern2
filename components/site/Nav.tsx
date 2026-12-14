@@ -9,6 +9,9 @@ import { Button } from '../ds/Button';
 import { Icon } from '../ds/Icon';
 import { gsap, ScrollTrigger, useGSAP, motionEnabled } from '../motion/gsap';
 import { asset } from '@/lib/base';
+import { useChristbaum } from '@/lib/christbaum';
+import { ChristbaumBar } from '../aktion/Christbaum';
+import { Snow } from '../aktion/Snow';
 
 const isActive = (pathname: string, href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
@@ -20,7 +23,9 @@ export function Nav() {
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
   // Balken mit offener Stelle, ausser auf der Jobs-Seite selbst
-  const showJobBar = JOBS.length > 0 && !pathname.startsWith('/jobs');
+  // Während des Christbaumverkaufs übernimmt dessen Balken den Platz
+  const xmas = useChristbaum();
+  const showJobBar = !xmas.active && JOBS.length > 0 && !pathname.startsWith('/jobs');
 
   /* Einblenden, Verstecken beim Runterscrollen, Fortschrittsbalken */
   useGSAP(
@@ -78,7 +83,8 @@ export function Nav() {
 
   return (
     <>
-      <header className={'nav' + (showJobBar ? ' nav--with-bar' : '')} ref={headerRef}>
+      <header className={'nav' + (showJobBar || xmas.active ? ' nav--with-bar' : '')} ref={headerRef}>
+        {xmas.active && <ChristbaumBar status={xmas.next?.label} />}
         {showJobBar && (
           <TLink href="/jobs#stelle" className="nav__jobbar">
             <span className="nav__jobbar-shine" aria-hidden />
@@ -122,6 +128,7 @@ export function Nav() {
       </header>
       <MobileMenu />
       <MobileBar />
+      {xmas.active && pathname === '/' && <Snow front />}
     </>
   );
 }

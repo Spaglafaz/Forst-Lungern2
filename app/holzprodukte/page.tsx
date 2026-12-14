@@ -54,7 +54,7 @@ export default function HolzproduktePage() {
           style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,300px),1fr))', gap: 'clamp(40px,6vw,72px)' }}
         >
           <div data-reveal="">
-            <SectionHeading title="Abholung" subtitle="Forstwerkhof Nussberg, Lungern" />
+            <SectionHeading title="Abholung" subtitle="Forstwerkhof Lungern" />
             <p style={{ margin: '22px 0 0', maxWidth: '62ch' }}>
               Keine festen Öffnungszeiten – Abholung nach telefonischer Vereinbarung. Rufen Sie kurz an, dann ist das Holz bereit, wenn Sie kommen.
             </p>
