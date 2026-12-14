@@ -17,6 +17,15 @@ const alegreya = Alegreya({
   display: 'swap',
 });
 
+const xmasEnd = Date.parse(CHRISTBAUM.termine[CHRISTBAUM.termine.length - 1].ende);
+
+// Bild im Vorschaukästchen, wenn der Link geteilt wird (WhatsApp, Facebook …). Wird beim Build gewählt:
+// bis zum letzten Termin das Christbaum-Bild, danach das neutrale (deploy.yml baut am 22.12. neu).
+const shareImage =
+  Date.now() < xmasEnd
+    ? { url: asset('/assets/teilen/christbaum.jpg'), alt: CHRISTBAUM.titel + ' ' + CHRISTBAUM.kurz + ', ' + CHRISTBAUM.ort }
+    : { url: asset('/assets/teilen/standard.jpg'), alt: 'Forst Lungern AG' };
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.forst-lungern.ch'),
   title: { default: 'Forst Lungern AG – Für einen sicheren und gesunden Wald', template: '%s · Forst Lungern AG' },
@@ -24,6 +33,13 @@ export const metadata: Metadata = {
     'Holzerei, Schutzwaldpflege, Verbauungen und Winterdienst – aus einer Hand, vom Forstwerkhof in Lungern OW.',
   // Vorschau-Version (läuft in einem Unterordner): nicht in Suchmaschinen aufnehmen
   robots: process.env.NEXT_PUBLIC_BASE_PATH ? { index: false, follow: false } : undefined,
+  openGraph: {
+    type: 'website',
+    locale: 'de_CH',
+    siteName: 'Forst Lungern AG',
+    images: [{ ...shareImage, width: 1200, height: 630, type: 'image/jpeg' }],
+  },
+  twitter: { card: 'summary_large_image' },
   icons: { icon: asset('/assets/logo.png') },
 };
 
@@ -33,7 +49,6 @@ export const viewport: Viewport = { themeColor: '#1A3325', width: 'device-width'
 const motionScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('has-motion')}catch(e){}`;
 
 // Christbaumverkauf nach dem letzten Termin schon vor dem ersten Zeichnen ausblenden.
-const xmasEnd = Date.parse(CHRISTBAUM.termine[CHRISTBAUM.termine.length - 1].ende);
 const xmasScript = `if(Date.now()>=${xmasEnd})document.documentElement.classList.add('xmas-over')`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

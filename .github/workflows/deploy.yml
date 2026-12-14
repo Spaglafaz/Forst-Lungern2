@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Nach dem Christbaumverkauf neu bauen, damit geteilte Links wieder das neutrale Bild zeigen
+  schedule:
+    - cron: '0 3 22 12 *'
 
 permissions:
   contents: read
