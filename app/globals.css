@@ -3261,12 +3261,194 @@ html:not(.xmas-over) .hero:has(.xmas-hero) .hero__scroll {
     display: none;
   }
 }
-.xmas-hero__scene:focus-visible {
-  outline: none;
+.xmas-crane__link {
+  display: block;
 }
-.xmas-hero__scene:focus-visible .xmas-crane__load {
+.xmas-crane__link:focus-visible {
   outline: 3px solid var(--schnee);
   outline-offset: 6px;
+}
+
+/* Koffer-Grammophon auf dem Christbaum-Schild: fährt mit, sammelt Schnee, Klick spielt die Musik */
+.xmas-nudge {
+  position: relative;
+}
+.xmas-crane__extra {
+  --gw: clamp(60px, calc(var(--xmas-w) * 0.29), 112px);
+  position: absolute;
+  /* Oberkante des Schilds: 83.3 % der Baumhöhe (Höhe = Breite × 1.6875); Koffer steht leicht im Schnee */
+  top: calc(var(--xmas-rope) + var(--xmas-w) * 1.406 - var(--gw) * 0.776 + 3px);
+  left: calc(var(--xmas-w) * 0.08 - var(--gw) * 0.069);
+  width: var(--gw);
+}
+.xmas-gram {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.xmas-crane .xmas-gram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.xmas-gram:focus-visible {
+  outline: 3px solid var(--schnee);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.xmas-gram__lid-out,
+.xmas-gram__case {
+  fill: var(--timber-700);
+  stroke: var(--bark-900);
+  stroke-width: 0.8;
+}
+.xmas-gram__velvet {
+  fill: var(--signal-600);
+}
+.xmas-gram__seam {
+  stroke: var(--bark-900);
+  stroke-width: 0.6;
+  opacity: 0.6;
+}
+.xmas-gram__corner,
+.xmas-gram__knob {
+  fill: var(--licht-500);
+}
+.xmas-gram__brass-line {
+  fill: none;
+  stroke: var(--licht-500);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.xmas-gram__record {
+  fill: var(--bark-900);
+}
+.xmas-gram__groove {
+  fill: none;
+  stroke: var(--bark-700);
+  stroke-width: 1.2;
+}
+.xmas-gram__shine {
+  fill: none;
+  stroke: var(--bark-300);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+.xmas-gram__label {
+  fill: var(--signal-500);
+}
+.xmas-gram__disc {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.xmas-gram__lid {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.xmas-gram:hover .xmas-gram__lid {
+  transform: rotate(-4deg);
+}
+
+/* Schnee wächst in rund einer Minute an */
+.xmas-gram__snow path {
+  fill: var(--schnee);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fl-gram-snow 60s cubic-bezier(0.3, 0.6, 0.4, 1) 3s both;
+}
+.xmas-gram__snow.is-again path {
+  animation-delay: 1.5s;
+}
+@keyframes fl-gram-snow {
+  from {
+    transform: scale(0.6, 0);
+  }
+  to {
+    transform: scale(1, 1);
+  }
+}
+
+/* Noten: steigen beim Spielen auf; vor dem ersten Klick ab und zu eine als Hinweis */
+.xmas-gram__note {
+  fill: var(--licht-100);
+  opacity: 0;
+  transform-box: fill-box;
+}
+.xmas-gram.is-playing .xmas-gram__note {
+  animation: fl-gram-note 2.4s ease-out infinite;
+}
+.xmas-gram.is-playing .xmas-gram__note:nth-child(2) {
+  animation-delay: 0.8s;
+}
+.xmas-gram.is-playing .xmas-gram__note:nth-child(3) {
+  animation-delay: 1.6s;
+}
+.xmas-gram.is-new .xmas-gram__note:first-child {
+  animation: fl-gram-note 2.4s ease-out 2s infinite;
+}
+@keyframes fl-gram-note {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-12px, -24px) rotate(-18deg);
+  }
+}
+.xmas-gram.is-playing .xmas-gram__disc {
+  animation: fl-gram-spin 1.8s linear infinite;
+}
+.xmas-gram.is-playing .xmas-gram__lid {
+  animation: fl-gram-beat 0.46s ease-in-out infinite alternate;
+}
+@keyframes fl-gram-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fl-gram-beat {
+  to {
+    transform: rotate(-3deg) scale(1.02);
+  }
+}
+/* vor dem ersten Klick: sanfter Lichtschein (nur Deckkraft, damit es flüssig bleibt) */
+.xmas-gram__glow {
+  opacity: 0;
+}
+.xmas-gram.is-new .xmas-gram__glow {
+  animation: fl-gram-glow 2.4s var(--ease-in-out) infinite;
+}
+@keyframes fl-gram-glow {
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-gram__snow path {
+    animation: none;
+  }
+  .xmas-gram.is-new .xmas-gram__glow,
+  .xmas-gram.is-new .xmas-gram__note:first-child,
+  .xmas-gram.is-playing .xmas-gram__note,
+  .xmas-gram.is-playing .xmas-gram__disc,
+  .xmas-gram.is-playing .xmas-gram__lid {
+    animation: none;
+  }
+  .xmas-gram.is-playing .xmas-gram__note:first-child {
+    opacity: 1;
+  }
 }
 
 /* Musik-Knopf (schwebt unten links; mobil über der Leiste mit Anruf/WhatsApp) */

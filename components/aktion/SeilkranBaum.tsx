@@ -1,9 +1,10 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { gsap, useGSAP, motionEnabled } from '../motion/gsap';
 import { asset } from '@/lib/base';
 import { CHRISTBAUM } from '@/lib/data';
+import { TLink } from '../motion/TLink';
 
 const CABLE_DEG = 4; // Neigung des Tragseils, gleich wie in .xmas-crane__cable
 const n = (v: number) => Math.round(v * 10) / 10;
@@ -24,7 +25,17 @@ const LIGHTS = [0, 1, 2, 3, 4, 5].flatMap((r) => {
  * Kommt immer von links quer durchs Bild, vor der Überschrift und hinter den Knöpfen durch.
  * Startet erst, wenn die Szene sichtbar ist.
  */
-export function SeilkranBaum({ delay = 0 }: { delay?: number }) {
+export function SeilkranBaum({
+  delay = 0,
+  link,
+  children,
+}: {
+  delay?: number;
+  /** Klick auf den Baum führt hierhin */
+  link?: { href: string; label: string };
+  /** Hängt am Schild und schwingt mit (z. B. der Musik-Knopf) */
+  children?: ReactNode;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -85,52 +96,55 @@ export function SeilkranBaum({ delay = 0 }: { delay?: number }) {
   );
 
   return (
-    <div ref={ref} className="xmas-crane" aria-hidden>
-      <span className="xmas-crane__cable" />
+    <div ref={ref} className="xmas-crane">
+      <span className="xmas-crane__cable" aria-hidden />
       <div className="xmas-crane__load">
         <div className="xmas-swing">
           <div className="xmas-nudge">
-            <span className="xmas-crane__rope" />
-            <svg className="xmas-crane__tree" viewBox="0 66 320 540">
-              <defs>
-                <radialGradient id="xmas-bulb">
-                  <stop offset="0" style={{ stopColor: 'var(--licht-100)' }} />
-                  <stop offset="0.28" style={{ stopColor: 'var(--licht-300)' }} />
-                  <stop offset="0.4" style={{ stopColor: 'var(--licht-500)', stopOpacity: 0.45 }} />
-                  <stop offset="1" style={{ stopColor: 'var(--licht-500)', stopOpacity: 0 }} />
-                </radialGradient>
-                <radialGradient id="xmas-halo">
-                  <stop offset="0" style={{ stopColor: 'var(--licht-500)', stopOpacity: 0.42 }} />
-                  <stop offset="1" style={{ stopColor: 'var(--licht-500)', stopOpacity: 0 }} />
-                </radialGradient>
-              </defs>
-              <ellipse className="xmas-glow" cx="160" cy="290" rx="215" ry="250" fill="url(#xmas-halo)" />
-              <path className="xmas-rope" d="M160 450 L62 518 M160 450 L258 518" />
-              <image href={asset('/assets/aktion/christbaum.webp')} x="0" y="66" width="320" height="400" />
-              {LIGHTS.map((l, i) => (
-                <circle key={i} className="xmas-light" cx={l.x} cy={l.y} r="11" fill="url(#xmas-bulb)" style={{ animationDelay: n(((i * 7) % 11) * 0.37) + 's' }} />
-              ))}
-              <path
-                className="xmas-star"
-                d="M160 70 L165.6 86.3 L182.8 86.6 L169.1 97 L174.1 113.4 L160 103.6 L145.9 113.4 L150.9 97 L137.2 86.6 L154.4 86.3 Z"
-              />
-              <rect className="xmas-board" x="16" y="516" width="288" height="82" rx="3" />
-              <path className="xmas-grain" d="M18 532 C90 527 180 538 302 530 M18 560 C110 566 210 554 302 562 M18 590 C80 585 200 595 302 588" />
-              <path
-                className="xmas-cap"
-                d="M14 520 C18 510 34 513 46 511 C64 506 82 513 100 510 C128 506 150 513 176 510 C204 506 226 513 250 510 C272 507 300 508 306 520 C300 525 290 519 280 522 C262 526 250 519 232 522 C206 526 190 519 168 522 C140 526 126 519 104 522 C80 526 66 519 46 523 C34 525 22 525 14 520 Z"
-              />
-              <text className="xmas-board__title" x="160" y="557" textAnchor="middle">
-                {CHRISTBAUM.titel}
-              </text>
-              <text className="xmas-board__date" x="160" y="584" textAnchor="middle">
-                {CHRISTBAUM.kurz}
-              </text>
-            </svg>
+            <span className="xmas-crane__rope" aria-hidden />
+            <Tree link={link}>
+              <svg className="xmas-crane__tree" viewBox="0 66 320 540" aria-hidden>
+                <defs>
+                  <radialGradient id="xmas-bulb">
+                    <stop offset="0" style={{ stopColor: 'var(--licht-100)' }} />
+                    <stop offset="0.28" style={{ stopColor: 'var(--licht-300)' }} />
+                    <stop offset="0.4" style={{ stopColor: 'var(--licht-500)', stopOpacity: 0.45 }} />
+                    <stop offset="1" style={{ stopColor: 'var(--licht-500)', stopOpacity: 0 }} />
+                  </radialGradient>
+                  <radialGradient id="xmas-halo">
+                    <stop offset="0" style={{ stopColor: 'var(--licht-500)', stopOpacity: 0.42 }} />
+                    <stop offset="1" style={{ stopColor: 'var(--licht-500)', stopOpacity: 0 }} />
+                  </radialGradient>
+                </defs>
+                <ellipse className="xmas-glow" cx="160" cy="290" rx="215" ry="250" fill="url(#xmas-halo)" />
+                <path className="xmas-rope" d="M160 450 L62 518 M160 450 L258 518" />
+                <image href={asset('/assets/aktion/christbaum.webp')} x="0" y="66" width="320" height="400" />
+                {LIGHTS.map((l, i) => (
+                  <circle key={i} className="xmas-light" cx={l.x} cy={l.y} r="11" fill="url(#xmas-bulb)" style={{ animationDelay: n(((i * 7) % 11) * 0.37) + 's' }} />
+                ))}
+                <path
+                  className="xmas-star"
+                  d="M160 70 L165.6 86.3 L182.8 86.6 L169.1 97 L174.1 113.4 L160 103.6 L145.9 113.4 L150.9 97 L137.2 86.6 L154.4 86.3 Z"
+                />
+                <rect className="xmas-board" x="16" y="516" width="288" height="82" rx="3" />
+                <path className="xmas-grain" d="M18 532 C90 527 180 538 302 530 M18 560 C110 566 210 554 302 562 M18 590 C80 585 200 595 302 588" />
+                <path
+                  className="xmas-cap"
+                  d="M14 520 C18 510 34 513 46 511 C64 506 82 513 100 510 C128 506 150 513 176 510 C204 506 226 513 250 510 C272 507 300 508 306 520 C300 525 290 519 280 522 C262 526 250 519 232 522 C206 526 190 519 168 522 C140 526 126 519 104 522 C80 526 66 519 46 523 C34 525 22 525 14 520 Z"
+                />
+                <text className="xmas-board__title" x="160" y="557" textAnchor="middle">
+                  {CHRISTBAUM.titel}
+                </text>
+                <text className="xmas-board__date" x="160" y="584" textAnchor="middle">
+                  {CHRISTBAUM.kurz}
+                </text>
+              </svg>
+            </Tree>
+            {children && <div className="xmas-crane__extra">{children}</div>}
           </div>
         </div>
         {/* Laufwagen auf dem Tragseil */}
-        <svg className="xmas-trolley" viewBox="0 0 320 40">
+        <svg className="xmas-trolley" viewBox="0 0 320 40" aria-hidden>
           <g transform={`rotate(-${CABLE_DEG} 160 18)`}>
             <path d="M132 16 H188 L178 34 H142 Z" />
             <circle cx="142" cy="9" r="8" />
@@ -139,5 +153,14 @@ export function SeilkranBaum({ delay = 0 }: { delay?: number }) {
         </svg>
       </div>
     </div>
+  );
+}
+
+function Tree({ link, children }: { link?: { href: string; label: string }; children: ReactNode }) {
+  if (!link) return children;
+  return (
+    <TLink href={link.href} className="xmas-crane__link" aria-label={link.label}>
+      {children}
+    </TLink>
   );
 }

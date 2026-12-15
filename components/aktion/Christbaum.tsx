@@ -8,6 +8,7 @@ import { Icon } from '../ds/Icon';
 import { gsap, useGSAP, motionEnabled } from '../motion/gsap';
 import { TLink } from '../motion/TLink';
 import { SeilkranBaum } from './SeilkranBaum';
+import { Grammophon } from './Grammophon';
 import { Snow } from './Snow';
 
 /** Im Hero der Startseite: Schneefall hinter der Schrift und der Baum am Seilkran. */
@@ -17,9 +18,11 @@ export function ChristbaumHero() {
   return (
     <div className="xmas xmas-hero">
       <Snow />
-      <TLink href="/#christbaum" className="xmas-hero__scene" aria-label={CHRISTBAUM.titel + ' ' + CHRISTBAUM.kurz + ' – mehr erfahren'}>
-        <SeilkranBaum delay={1.1} />
-      </TLink>
+      <div className="xmas-hero__scene">
+        <SeilkranBaum delay={1.1} link={{ href: '/#christbaum', label: CHRISTBAUM.titel + ' ' + CHRISTBAUM.kurz + ' – mehr erfahren' }}>
+          <Grammophon />
+        </SeilkranBaum>
+      </div>
     </div>
   );
 }

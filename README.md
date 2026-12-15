@@ -51,7 +51,7 @@ GitHub Pages). Deshalb ist `NEXT_PUBLIC_BASE_PATH` leer. Ohne eigene Domain müs
 
 - `components/aktion/` – Christbaumverkauf (saisonal): Balken, Schneefall, Baum am Seilkran, Infobereich mit Terminen. Texte und Termine in
   `lib/data.ts` → `CHRISTBAUM`; blendet sich nach dem letzten Termin im Browser selbst aus.
-  Musik-Knopf (`ChristbaumMusik.tsx`): der erste Klick irgendwo auf der Seite spielt einmal pro Besuch den Ton aus
+  Musik-Knopf (`ChristbaumMusik.tsx`, gemeinsame Steuerung in `musik.ts`): ein altes Koffer-Grammophon (`Grammophon.tsx`) steht auf dem Christbaum-Schild und fährt mit, dazu ein Knopf unten links; der erste Klick irgendwo auf der Seite spielt einmal pro Besuch den Ton aus
   `public/assets/aktion/christbaum-musik.m4a` (aus dem Social-Media-Video). Hinweis auf die Holzprodukte im Infobereich.
   Nächstes Jahr: die Termine in `CHRISTBAUM` anpassen und das Teilen-Bild (siehe unten) erneuern.
 - `public/assets/teilen/` – Bilder für das Vorschaukästchen beim Teilen des Links (1200×630 px, unter 300 KB): `christbaum.jpg` bis zum letzten
