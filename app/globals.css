@@ -3242,6 +3242,10 @@ html:not(.xmas-over) .hero:has(.xmas-hero) .hero__scroll {
   .xmas-hero .xmas-crane {
     --xmas-star: 280px;
   }
+  /* Tablet: Schrift mit mehr Abstand zur Navigation */
+  html:not(.xmas-over) .hero:has(.xmas-hero) .hero__content {
+    padding-top: 250px;
+  }
 }
 @media (max-width: 699px) and (max-height: 760px) {
   html:not(.xmas-over) .hero:has(.xmas-hero) .hero__title {

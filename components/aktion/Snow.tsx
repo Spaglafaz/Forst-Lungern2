@@ -204,6 +204,8 @@ type Flake = {
   sway: number; // Ausschlag beim Pendeln
   swayF: number;
   p: number;
+  vx: number; // zusätzliche Geschwindigkeit durch den Luftzug des Baums
+  vy: number;
 };
 
 /**
@@ -255,6 +257,8 @@ export function Snow({ front = false }: { front?: boolean }) {
         sway: (front ? rnd(14, 40) : r * rnd(2.5, 7)) * (s.kind === 'wild' ? 1.4 : 1),
         swayF: rnd(0.35, 1.1),
         p: rnd(0, 6.28),
+        vx: 0,
+        vy: 0,
       };
     };
     const resize = () => {
@@ -264,9 +268,24 @@ export function Snow({ front = false }: { front?: boolean }) {
       cv.width = w * dpr;
       cv.height = h * dpr;
       // Anzahl anpassen statt neu streuen (Adressleiste auf dem Handy ändert die Höhe ständig)
-      const count = front ? Math.round(Math.min(130, Math.max(50, (w * h) / 7500))) : Math.round(Math.min(620, (w * h) / 1600));
+      const count = front ? Math.round(Math.min(260, Math.max(100, (w * h) / 3750))) : Math.round(Math.min(1240, (w * h) / 800));
       while (flakes.length < count) flakes.push(make());
       flakes.length = count;
+    };
+    // Position und Tempo des fahrenden Christbaums (nur im Hero der Startseite)
+    let treeX: number | null = null;
+    let treeV = 0;
+    const airflow = (dt: number) => {
+      const tree = document.querySelector('.xmas-hero .xmas-crane__tree');
+      if (!tree || dt <= 0) return null;
+      const r = tree.getBoundingClientRect();
+      const c = cv.getBoundingClientRect();
+      const x = r.left + r.width / 2 - c.left;
+      // nur waagrechtes Tempo: Scrollen verschiebt den Baum senkrecht und soll keinen Wind machen
+      if (treeX !== null) treeV = treeV * 0.75 + ((x - treeX) / dt) * 0.25;
+      treeX = x;
+      if (Math.abs(treeV) < 100 || Math.abs(treeV) > 4000) return null; // Auspendeln am Ziel zählt nicht
+      return { x, y: r.top + r.height * 0.42 - c.top, hw: r.width / 2, hh: r.height / 2, v: treeV, dir: Math.sign(treeV) };
     };
     const draw = (t: number) => {
       const dt = Math.max(0, Math.min((t - last) / 1000, 0.05));
@@ -275,13 +294,36 @@ export function Snow({ front = false }: { front?: boolean }) {
       // Wind: ruhige Drift mit gelegentlichen Böen
       const gust = Math.max(0, Math.sin(sec / 4.3) * Math.sin(sec / 1.7 + 1)) ** 2;
       const wind = -8 + 10 * Math.sin(sec / 6.1) + 55 * gust;
+      const wake = airflow(dt);
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.clearRect(0, 0, cv.width, cv.height);
       for (const f of flakes) {
         const depth = f.v / 60;
-        f.y += f.v * dt;
-        f.x += (Math.sin(sec * f.swayF * 2 + f.p) * f.sway + Math.sin(sec * f.swayF * 5.3 + f.p * 2) * f.sway * 0.25 + wind * depth) * dt;
-        f.rot += (f.spin + gust * f.spin * 2) * dt;
+        if (wake) {
+          // Luftzug: hinter dem Baum wird der Schnee mitgerissen und verwirbelt (zwei gegenläufige Wirbel oben und unten)
+          const dx = f.x - wake.x;
+          const dy = f.y - wake.y;
+          const u = dx / wake.hw;
+          const behind = u * wake.dir < 0;
+          const k = Math.exp(-((behind ? u / 2.6 : u / 0.8) ** 2) - (dy / wake.hh) ** 2 / 1.3);
+          if (k > 0.01) {
+            const d = Math.hypot(dx, dy) + 20;
+            const turn = wake.dir * (dy > 0 ? 1 : -1) * (behind ? 1 : 0.3);
+            const pull = wake.v * (behind ? 2.2 : 1.2) * k;
+            const swirl = Math.abs(wake.v) * 2.6 * k * turn;
+            f.vx += (pull - (dy / d) * swirl) * dt;
+            f.vy += ((dx / d) * swirl - Math.abs(wake.v) * 0.25 * k * (dy < 0 ? 1 : -1)) * dt;
+          }
+        }
+        if (f.vx || f.vy) {
+          const damp = Math.exp(-1.3 * dt); // Wirbel legt sich wieder
+          f.vx *= damp;
+          f.vy *= damp;
+          if (Math.abs(f.vx) + Math.abs(f.vy) < 0.5) f.vx = f.vy = 0;
+        }
+        f.y += (f.v + f.vy) * dt;
+        f.x += (Math.sin(sec * f.swayF * 2 + f.p) * f.sway + Math.sin(sec * f.swayF * 5.3 + f.p * 2) * f.sway * 0.25 + wind * depth + f.vx) * dt;
+        f.rot += (f.spin + gust * f.spin * 2 + (f.vx + f.vy) * 0.02) * dt;
         f.tumble += f.tumbleV * dt;
         const m = f.r * 2.2; // Rand, damit grosse Flocken nicht abrupt verschwinden
         if (f.y > h + m) {
