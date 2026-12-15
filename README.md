@@ -39,6 +39,7 @@ GitHub Pages). Deshalb ist `NEXT_PUBLIC_BASE_PATH` leer. Ohne eigene Domain müs
 ## Aufbau
 
 - `lib/data.ts` – alle Inhalte (Leistungen, Produkte, Maschinen, Meilensteine, Heros, Kontaktdaten). Holzprodukte: `FIREWOOD`, `FIREWOOD_LENGTHS`, `PRODUCTS`, `DELIVERY`, `MWST_RATE` – Preise gemäss Preisliste; die PDF liegt in `public/assets/docs/` (`PRICE_LIST_PDF`).
+- `app/fonts/` – Schriften Oswald und Alegreya als Dateien (kein Download von Google beim Build, Lizenz in `LIZENZ.md`).
 - `app/tokens.css` – Design-Tokens aus dem Designsystem (Farben, Typo, Abstände, Effekte).
 - `app/globals.css` – Komponenten-Styles und CSS-Mikroanimationen.
 - `components/ds/` – Designsystem-Komponenten (Button, ArrowRule, SectionHeading, PhotoCard, PolaroidStack …).

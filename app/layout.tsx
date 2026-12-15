@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Alegreya, Oswald } from 'next/font/google';
+import localFont from 'next/font/local';
 import { MotionShell } from '@/components/motion/MotionShell';
 import { Nav } from '@/components/site/Nav';
 import { Footer } from '@/components/site/Footer';
@@ -7,14 +7,23 @@ import './globals.css';
 import { asset } from '@/lib/base';
 import { CHRISTBAUM } from '@/lib/data';
 
-// Schriften werden beim Build heruntergeladen und lokal ausgeliefert (keine Anfrage an Google).
-const oswald = Oswald({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'], variable: '--font-oswald', display: 'swap' });
-const alegreya = Alegreya({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  style: ['normal', 'italic'],
+// Schriften liegen im Projekt (app/fonts, siehe LIZENZ.md): kein Download beim Build, keine Anfrage an Google.
+const oswald = localFont({
+  src: './fonts/oswald.woff2',
+  weight: '300 700',
+  variable: '--font-oswald',
+  display: 'swap',
+  fallback: ['Arial Narrow', 'sans-serif'],
+});
+const alegreya = localFont({
+  src: [
+    { path: './fonts/alegreya.woff2', weight: '400 700', style: 'normal' },
+    { path: './fonts/alegreya-kursiv.woff2', weight: '400 700', style: 'italic' },
+  ],
   variable: '--font-alegreya',
   display: 'swap',
+  fallback: ['Georgia', 'serif'],
+  adjustFontFallback: 'Times New Roman',
 });
 
 const xmasEnd = Date.parse(CHRISTBAUM.termine[CHRISTBAUM.termine.length - 1].ende);
