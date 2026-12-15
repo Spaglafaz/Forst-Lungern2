@@ -14,6 +14,8 @@
 --bark-900:#22221E;--bark-800:#33332D;--bark-700:#4A4A42;--bark-500:#77766B;--bark-300:#AEACA0;
 /* Signal orange — Forst Lungern workwear. Sparingly: safety, urgent, emphasis */
 --signal-600:#D9530F;--signal-500:#EE6A1F;--signal-100:#FDE7D8;
+/* Christbaumverkauf: Schnee und Lichterkette */
+--schnee:#F4F8F7;--licht-100:#FFF8E1;--licht-300:#FFE09A;--licht-500:#F5A93B;
 /* Semantic */
 --success:#1B8467;--warning:#C99A12;--danger:#B73A24;--info:#2D6A8A;
 

@@ -39,6 +39,7 @@ GitHub Pages). Deshalb ist `NEXT_PUBLIC_BASE_PATH` leer. Ohne eigene Domain müs
 ## Aufbau
 
 - `lib/data.ts` – alle Inhalte (Leistungen, Produkte, Maschinen, Meilensteine, Heros, Kontaktdaten). Holzprodukte: `FIREWOOD`, `FIREWOOD_LENGTHS`, `PRODUCTS`, `DELIVERY`, `MWST_RATE` – Preise gemäss Preisliste; die PDF liegt in `public/assets/docs/` (`PRICE_LIST_PDF`).
+- `app/fonts/` – Schriften Oswald und Alegreya als Dateien (kein Download von Google beim Build, Lizenz in `LIZENZ.md`).
 - `app/tokens.css` – Design-Tokens aus dem Designsystem (Farben, Typo, Abstände, Effekte).
 - `app/globals.css` – Komponenten-Styles und CSS-Mikroanimationen.
 - `components/ds/` – Designsystem-Komponenten (Button, ArrowRule, SectionHeading, PhotoCard, PolaroidStack …).
@@ -47,6 +48,14 @@ GitHub Pages). Deshalb ist `NEXT_PUBLIC_BASE_PATH` leer. Ohne eigene Domain müs
   - `MotionShell.tsx`: ScrollSmoother, Seitenübergang (Vorhang mit Rissrand), Intro.
   - `animatePage.ts`: baut pro Seite alle Scroll-Animationen über `data-*`-Attribute auf.
   - `TLink.tsx`: interner Link mit Seitenübergang.
+
+- `components/aktion/` – Christbaumverkauf (saisonal): Balken, Schneefall, Baum am Seilkran, Infobereich mit Terminen. Texte und Termine in
+  `lib/data.ts` → `CHRISTBAUM`; blendet sich nach dem letzten Termin im Browser selbst aus.
+  Musik-Knopf (`ChristbaumMusik.tsx`): der erste Klick irgendwo auf der Seite spielt einmal pro Besuch den Ton aus
+  `public/assets/aktion/christbaum-musik.m4a` (aus dem Social-Media-Video). Hinweis auf die Holzprodukte im Infobereich.
+  Nächstes Jahr: die Termine in `CHRISTBAUM` anpassen und das Teilen-Bild (siehe unten) erneuern.
+- `public/assets/teilen/` – Bilder für das Vorschaukästchen beim Teilen des Links (1200×630 px, unter 300 KB): `christbaum.jpg` bis zum letzten
+  Termin, danach `standard.jpg`. Auswahl beim Build in `app/layout.tsx`.
 
 ### Animations-Attribute
 

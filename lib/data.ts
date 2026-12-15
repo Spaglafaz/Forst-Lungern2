@@ -21,6 +21,43 @@ export const CONTACT = {
   mapsSwisstopo: 'https://s.geo.admin.ch/gc1en7gwlxcf',
 };
 
+/**
+ * Christbaumverkauf: Balken, Seilkran-Szene im Hero und Infobereich auf der Startseite.
+ * Blendet sich nach dem letzten Termin von selbst aus. Zeiten in Schweizer Winterzeit (+01:00).
+ */
+export const CHRISTBAUM = {
+  titel: 'Christbaumverkauf',
+  kurz: 'Sa 19. & Mo 21. Dezember',
+  ort: 'Forstwerkhof Lungern',
+  // Ton aus dem Social-Media-Video, spielt beim ersten Klick auf der Seite (components/aktion/ChristbaumMusik.tsx)
+  musik: { src: '/assets/aktion/christbaum-musik.m4a', label: 'Musik' },
+  holz: {
+    text: 'Übrigens: Bei uns gibt es auch Brennholz, Latten, Pfähle und Hackschnitzel.',
+    link: 'Zu den Holzprodukten',
+  },
+  text: 'Baum aussuchen, aufladen, Weihnachten kann kommen. Besuchen Sie uns an einem der beiden Termine im Forstwerkhof.',
+  termine: [
+    {
+      wochentag: 'Samstag',
+      tag: '19.',
+      monat: 'Dezember',
+      von: '09:00',
+      bis: '12:00',
+      start: '2026-12-19T09:00:00+01:00',
+      ende: '2026-12-19T12:00:00+01:00',
+    },
+    {
+      wochentag: 'Montag',
+      tag: '21.',
+      monat: 'Dezember',
+      von: '17:30',
+      bis: '20:00',
+      start: '2026-12-21T17:30:00+01:00',
+      ende: '2026-12-21T20:00:00+01:00',
+    },
+  ],
+};
+
 export type NavItem = { href: string; label: string };
 
 export const NAV: NavItem[] = [

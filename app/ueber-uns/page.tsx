@@ -35,7 +35,7 @@ export default function UeberUnsPage() {
               <dt>Adresse</dt>
               <dd>Sattelwaldweg 4, 6078 Lungern</dd>
               <dt>Werkhof</dt>
-              <dd>Forstwerkhof Nussberg, Lungern</dd>
+              <dd>Forstwerkhof Lungern</dd>
               <dt>Aktionäre</dt>
               <dd>Teilsame Lungern-Dorf 50 % · Teilsame Lungern-Obsee 50 %</dd>
             </dl>

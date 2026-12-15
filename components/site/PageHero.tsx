@@ -8,6 +8,7 @@ export function PageHero({
   text,
   alt = '',
   home = false,
+  layer,
   children,
 }: {
   image: string;
@@ -17,6 +18,8 @@ export function PageHero({
   text: string;
   alt?: string;
   home?: boolean;
+  /** Zusätzliche Ebene im Inhalt (z.B. saisonale Aktion), kann zwischen Schrift und Knöpfen liegen */
+  layer?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
@@ -27,6 +30,7 @@ export function PageHero({
       <div className="hero__scrim" />
       <div className="hero__scrim hero__scrim--bottom" />
       <div className="hero__content">
+        {layer}
         <p className="hero__eyebrow" data-hero-item="">
           {eyebrow}
         </p>

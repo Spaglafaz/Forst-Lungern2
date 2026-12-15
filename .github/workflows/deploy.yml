@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Nach dem Christbaumverkauf neu bauen, damit geteilte Links wieder das neutrale Bild zeigen
+  schedule:
+    - cron: '0 3 22 12 *'
 
 permissions:
   contents: read
@@ -29,20 +32,6 @@ jobs:
         env:
           # Eigene Domain (www.forst-lungern.ch): kein Base-Path nötig
           NEXT_PUBLIC_BASE_PATH: ''
-          NEXT_TELEMETRY_DISABLED: 1
-      # Vorschau zum Herumzeigen: Zweig «vorschau» liegt unter /vorschau/ (nicht verlinkt, noindex).
-      # Nach der Freigabe diese beiden Schritte wieder entfernen.
-      - uses: actions/checkout@v4
-        with:
-          ref: vorschau
-          path: vorschau-src
-      - name: Build Vorschau
-        run: |
-          mv vorschau-src "$RUNNER_TEMP/vorschau"
-          (cd "$RUNNER_TEMP/vorschau" && npm ci && npm run build)
-          cp -r "$RUNNER_TEMP/vorschau/out" out/vorschau
-        env:
-          NEXT_PUBLIC_BASE_PATH: /vorschau
           NEXT_TELEMETRY_DISABLED: 1
       - uses: actions/upload-pages-artifact@v3
         with:
