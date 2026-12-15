@@ -21,8 +21,8 @@ const LIGHTS = [0, 1, 2, 3, 4, 5].flatMap((r) => {
 
 /**
  * Der Christbaum schwebt am Seilkran ein, pendelt aus, dann gehen die Lichter an.
- * Breite Bildschirme: von rechts an seinen Platz. Handy/Tablet: von links quer durchs Bild,
- * vor der Schrift und hinter den Knöpfen durch. Startet erst, wenn die Szene sichtbar ist.
+ * Kommt immer von links quer durchs Bild, vor der Überschrift und hinter den Knöpfen durch.
+ * Startet erst, wenn die Szene sichtbar ist.
  */
 export function SeilkranBaum({ delay = 0 }: { delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -36,10 +36,10 @@ export function SeilkranBaum({ delay = 0 }: { delay?: number }) {
       const swing = $('.xmas-swing');
       const nudge = $('.xmas-nudge');
       const wide = window.matchMedia('(min-width: 1000px)').matches;
-      // Startpunkt knapp ausserhalb des Bildes
-      const dist = wide ? 620 : -(load.offsetLeft + load.offsetWidth + 60);
-      const travel = wide ? 2.4 : 3.4;
-      const k = wide ? 1 : -0.7; // Pendelrichtung und -stärke (langes Seil: kleinere Winkel)
+      // Startpunkt knapp ausserhalb des Bildes links
+      const dist = -(load.offsetLeft + load.offsetWidth + 60);
+      const travel = wide ? 3.6 : 3.2;
+      const k = wide ? -1 : -0.8; // Pendelrichtung und -stärke
       const pivot = { transformOrigin: '50% 0%' };
 
       gsap.set(load, { x: dist, y: -dist * Math.tan((CABLE_DEG * Math.PI) / 180) });
@@ -50,7 +50,7 @@ export function SeilkranBaum({ delay = 0 }: { delay?: number }) {
 
       const tl = gsap
         .timeline({ paused: true, delay })
-        .to(load, { x: 0, y: 0, duration: travel, ease: wide ? 'power2.out' : 'power1.out' }, 0)
+        .to(load, { x: 0, y: 0, duration: travel, ease: 'power1.out' }, 0)
         .to(swing, { rotation: 8 * k, duration: 1.3, ease: 'sine.inOut' }, travel - 1.3)
         .to(swing, { rotation: -5 * k, duration: 1.1, ease: 'sine.inOut' })
         .to(swing, { rotation: 2.8 * k, duration: 1.05, ease: 'sine.inOut' })

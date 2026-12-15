@@ -98,6 +98,13 @@ export function ChristbaumSection() {
               {CONTACT.telLabel}
             </Button>
           </div>
+          <TLink href="/holzprodukte" className="xmas-info__holz">
+            <Icon name="trees" size={26} />
+            <span>
+              {CHRISTBAUM.holz.text}
+              <strong>{CHRISTBAUM.holz.link} →</strong>
+            </span>
+          </TLink>
         </div>
         <ul className="xmas-tags">
           {CHRISTBAUM.termine.map((t) => {

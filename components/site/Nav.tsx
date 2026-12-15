@@ -11,6 +11,7 @@ import { gsap, ScrollTrigger, useGSAP, motionEnabled } from '../motion/gsap';
 import { asset } from '@/lib/base';
 import { useChristbaum } from '@/lib/christbaum';
 import { ChristbaumBar } from '../aktion/Christbaum';
+import { ChristbaumMusik } from '../aktion/ChristbaumMusik';
 import { Snow } from '../aktion/Snow';
 
 const isActive = (pathname: string, href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
@@ -129,6 +130,7 @@ export function Nav() {
       <MobileMenu />
       <MobileBar />
       {xmas.active && pathname === '/' && <Snow front />}
+      {xmas.active && <ChristbaumMusik />}
     </>
   );
 }

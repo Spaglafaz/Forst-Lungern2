@@ -3061,7 +3061,8 @@ html.xmas-over .xmas {
   transition: opacity var(--dur-slow) var(--ease-out);
 }
 
-/* Baum am Seilkran. Ohne eigenen Stapel: Seil liegt hinter der Schrift, die Last je nach Breite davor. */
+/* Baum am Seilkran. Ohne eigenen Stapel: Seil liegt hinter der Schrift, die Last fährt vor der Schrift
+   und hinter den Knöpfen durch (3D-Wirkung). */
 .xmas-crane {
   --xmas-w: 300px;
   --xmas-x: 50%;
@@ -3189,6 +3190,9 @@ html.xmas-over .xmas {
 .xmas-hero .xmas-crane__load {
   pointer-events: auto;
 }
+.xmas-hero .xmas-crane__load {
+  z-index: 1;
+}
 .xmas-hero .xmas-snow {
   z-index: -1;
   left: calc(50% - 50vw);
@@ -3214,19 +3218,16 @@ html:not(.xmas-over) .hero:has(.xmas-hero) .hero__scroll {
   display: none;
 }
 
-/* Handy und Tablet: Hero füllt den Bildschirm, Text oben, der Baum hängt an einem langen Seil
-   vor der Schrift und hinter den Knöpfen. Grösse so gerechnet, dass Baum und Schild über der
-   Leiste unten (rund 80px) ganz sichtbar sind. --xmas-star = Höhe, auf der der Stern sitzt. */
+/* Handy und Tablet: Hero füllt den Bildschirm, Text oben. Der Baum hängt so, dass er über die
+   Überschrift fährt (--xmas-star = Höhe, auf der der Stern sitzt), vor der Schrift und hinter den
+   Knöpfen. Grösse so gerechnet, dass das Schild über der Leiste unten (rund 80px) bleibt. */
 @media (max-width: 999px) {
   .xmas-hero .xmas-crane {
-    --xmas-star: 466px;
+    --xmas-star: 240px;
     --xmas-x: 72%;
     --xmas-top: calc(var(--nav-h) + var(--jobbar-h) + 6px);
-    --xmas-w: clamp(150px, calc((100svh - 82px - var(--xmas-star)) * 0.592), 330px);
-    --xmas-rope: calc(100svh - 82px - var(--xmas-top) - var(--xmas-w) * 1.769);
-  }
-  .xmas-hero .xmas-crane__load {
-    z-index: 1;
+    --xmas-w: clamp(140px, min(46vw, calc((100svh - 82px - var(--xmas-star)) * 0.56)), 340px);
+    --xmas-rope: max(8px, calc(var(--xmas-star) - var(--xmas-top) - var(--xmas-w) * 0.094));
   }
   html:not(.xmas-over) .hero:has(.xmas-hero) {
     min-height: calc(100svh - 46px);
@@ -3237,20 +3238,17 @@ html:not(.xmas-over) .hero:has(.xmas-hero) .hero__scroll {
   }
 }
 /* Niedrige Handy-Bildschirme: Titel kleiner und Einleitung weg, sonst bleibt kein Platz für den Baum */
-@media (max-width: 699px) and (max-height: 760px) {
+@media (min-width: 700px) and (max-width: 999px) {
   .xmas-hero .xmas-crane {
-    --xmas-star: 285px;
+    --xmas-star: 280px;
   }
+}
+@media (max-width: 699px) and (max-height: 760px) {
   html:not(.xmas-over) .hero:has(.xmas-hero) .hero__title {
     font-size: 36px;
   }
   html:not(.xmas-over) .hero:has(.xmas-hero) .hero__text {
     display: none;
-  }
-}
-@media (min-width: 700px) and (max-width: 999px) {
-  .xmas-hero .xmas-crane {
-    --xmas-star: 300px;
   }
 }
 /* Handy quer: kein Platz für die Szene */
@@ -3265,6 +3263,118 @@ html:not(.xmas-over) .hero:has(.xmas-hero) .hero__scroll {
 .xmas-hero__scene:focus-visible .xmas-crane__load {
   outline: 3px solid var(--schnee);
   outline-offset: 6px;
+}
+
+/* Musik-Knopf (schwebt unten links; mobil über der Leiste mit Anruf/WhatsApp) */
+.xmas-music {
+  position: fixed;
+  left: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 44;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 18px 0 14px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  background: var(--forest-900);
+  color: var(--schnee);
+  box-shadow: var(--shadow-lift);
+  font: 500 13px/1 var(--font-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast);
+}
+.xmas-music:hover {
+  background: var(--forest-800);
+  transform: translateY(-2px);
+}
+.xmas-music:focus-visible {
+  outline: 3px solid var(--licht-300);
+  outline-offset: 3px;
+}
+.xmas-music svg {
+  color: var(--licht-300);
+}
+.xmas-music.is-new {
+  animation: fl-xmas-music 2.4s var(--ease-in-out) infinite;
+}
+@keyframes fl-xmas-music {
+  0%, 100% { box-shadow: var(--shadow-lift), 0 0 0 0 rgb(255 224 154 / 0.55); }
+  60% { box-shadow: var(--shadow-lift), 0 0 0 12px rgb(255 224 154 / 0); }
+}
+.xmas-music__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  width: 20px;
+  height: 18px;
+}
+.xmas-music__bars i {
+  flex: 1;
+  height: 100%;
+  background: var(--licht-300);
+  transform-origin: bottom;
+  animation: fl-xmas-bars 0.9s ease-in-out infinite alternate;
+}
+.xmas-music__bars i:nth-child(2) { animation-delay: -0.3s; }
+.xmas-music__bars i:nth-child(3) { animation-delay: -0.6s; }
+.xmas-music__bars i:nth-child(4) { animation-delay: -0.15s; }
+@keyframes fl-xmas-bars {
+  from { transform: scaleY(0.25); }
+  to { transform: scaleY(1); }
+}
+@media (max-width: 1100px) {
+  .xmas-music {
+    left: 12px;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-music.is-new,
+  .xmas-music__bars i {
+    animation: none;
+  }
+}
+
+/* Hinweis auf weitere Holzprodukte im Infobereich */
+.xmas-info__holz {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 52ch;
+  margin-top: 28px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--licht-300);
+  background: rgb(255 255 255 / 0.06);
+  color: inherit;
+  text-decoration: none;
+  font: 400 17px/1.45 var(--font-serif);
+  transition: background var(--dur-fast);
+}
+.xmas-info__holz:hover {
+  background: rgb(255 255 255 / 0.11);
+}
+.xmas-info__holz svg {
+  color: var(--licht-300);
+}
+.xmas-info__holz strong {
+  display: block;
+  margin-top: 4px;
+  font: 500 13px/1.2 var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--licht-300);
+}
+@media (max-width: 999px) {
+  .xmas-info__holz {
+    order: 1;
+    margin: 28px auto 0;
+    text-align: left;
+  }
 }
 
 /* Infobereich: Winterabend, unten geht der Schnee in die weisse Seite über */

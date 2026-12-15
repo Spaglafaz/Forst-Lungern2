@@ -29,6 +29,12 @@ export const CHRISTBAUM = {
   titel: 'Christbaumverkauf',
   kurz: 'Sa 19. & Mo 21. Dezember',
   ort: 'Forstwerkhof Lungern',
+  // Ton aus dem Social-Media-Video, spielt beim ersten Klick auf der Seite (components/aktion/ChristbaumMusik.tsx)
+  musik: { src: '/assets/aktion/christbaum-musik.m4a', label: 'Musik' },
+  holz: {
+    text: 'Übrigens: Bei uns gibt es auch Brennholz, Latten, Pfähle und Hackschnitzel.',
+    link: 'Zu den Holzprodukten',
+  },
   text: 'Baum aussuchen, aufladen, Weihnachten kann kommen. Besuchen Sie uns an einem der beiden Termine im Forstwerkhof.',
   termine: [
     {
