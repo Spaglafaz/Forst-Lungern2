@@ -1551,6 +1551,10 @@ button {
   .mobile-bar {
     display: grid;
   }
+  /* Startbild: «Anrufen»/«WhatsApp» stehen schon in der Leiste unten, nicht doppelt zeigen */
+  .hero--home .hero__actions {
+    display: none;
+  }
   .mobile-bar-spacer {
     display: block;
   }
